@@ -1,0 +1,856 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Set up for success toolkit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Reddit+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: the Talent Hub frame (navy bar, navy hero card with the gradient ribbon), then one column in which
+   the first 90 days run down the page as a timeline of tickable actions. One light theme by choice, so the
+   page matches the other hub pages wherever it is hosted. */
+:root{
+  --navy:#041739; --blue:#0B4573; --mid:#0A86C8; --sky:#04BBF1; --teal:#19B9AE; --lime:#94C12E;
+  --paper:#FFFFFF; --tint:#F3F6FA; --sky-tint:#E6F6FD; --line:#D5DBE5;
+  --ink:#041739; --body:#22304D; --muted:#55627B; --on-navy:#FFFFFF; --on-navy-soft:#B8C5DA;
+  --ribbon:linear-gradient(90deg,#94C12E 0%,#19B9AE 34%,#04BBF1 67%,#0A86C8 100%);
+  --display:'Montserrat','Montserrat ExtraBold','Arial Black','Segoe UI',Arial,sans-serif;
+  --text:'Reddit Sans','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --r-lg:20px; --r-md:12px; --r-sm:8px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--body);font-family:var(--text);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button{font:inherit}
+
+/* Hub bar */
+.bar{background:var(--navy);color:var(--on-navy)}
+.bar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-block:14px}
+.wordmark{font-family:var(--display);font-weight:800;letter-spacing:.09em;font-size:1.05rem}
+.hub{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);padding-left:12px;border-left:1px solid rgba(255,255,255,.3)}
+.draft{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--lime);padding:3px 10px;border-radius:999px}
+
+/* Hero */
+.hero-band{padding-block:20px 0}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:var(--on-navy);border-radius:var(--r-lg);padding:clamp(26px,4.2vw,46px) clamp(20px,4.2vw,46px) clamp(22px,3.6vw,38px)}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--ribbon)}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.04;letter-spacing:.01em;margin:6px 0 0;text-wrap:balance}
+.hero h1::after{content:"";display:block;width:112px;height:6px;border-radius:3px;margin-top:16px;background:var(--ribbon)}
+.lede{max-width:64ch;font-size:1.0625rem;margin:18px 0 0}
+.chooser{margin-top:26px}
+.chooser-q{font-weight:700;font-size:.95rem;color:var(--on-navy-soft);margin:0 0 10px}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.view-btn{appearance:none;display:block;min-width:0;text-align:left;cursor:pointer;border-radius:var(--r-md);border:2px solid rgba(255,255,255,.4);background:transparent;color:var(--on-navy);padding:14px 16px}
+.view-btn b{display:block;font-size:1.02rem;line-height:1.25}
+.view-btn span{display:block;font-size:.875rem;color:var(--on-navy-soft);margin-top:4px}
+.view-btn:hover{border-color:#FFFFFF}
+.view-btn[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+.view-btn[aria-pressed="true"] span{color:var(--navy)}
+
+/* Sections */
+main{padding-block:6px 56px}
+section{padding-block:32px 4px}
+h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.2;letter-spacing:.02em;color:var(--ink);margin:0;text-wrap:balance}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:3px;margin-top:10px;background:var(--ribbon)}
+.intro{max-width:70ch;margin:14px 0 0}
+.label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+/* What good looks like */
+.say{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.say li{position:relative;border-top:5px solid var(--c);padding:24px 24px 0 0}
+.say li::before{content:"";position:absolute;top:-12.5px;left:0;width:20px;height:20px;border-radius:50%;background:var(--paper);border:5px solid var(--c)}
+.say .when{font-family:var(--display);font-weight:800;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.say p{margin:6px 0 0;max-width:30ch;font-size:1.125rem;line-height:1.4;font-weight:600;color:var(--ink)}
+.means{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 44px;margin-top:30px}
+.means p{margin:0;max-width:54ch}
+.means strong{color:var(--ink)}
+
+/* Who is new in role */
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{appearance:none;cursor:pointer;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:9px 15px}
+.pill:hover{border-color:var(--blue)}
+.pill[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#FFFFFF}
+.persona{margin-top:14px;background:var(--tint);border-radius:var(--r-lg);padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:24px 32px}
+.voice{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.32;color:var(--ink);margin:0;text-wrap:balance}
+.persona ul{margin:0;padding-left:1.1em}
+.persona li{margin:0 0 8px}
+.persona li:last-child{margin-bottom:0}
+.feel{list-style:none;padding-left:0 !important}
+.feel li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px}
+.feel b{color:var(--ink)}
+
+/* Checklists and counters */
+input[type="checkbox"]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}
+.checks{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.checks label{cursor:pointer;min-width:0}
+.checks li.done label{color:var(--muted);text-decoration:line-through}
+.tally-row{margin:16px 0 0}
+.tally{display:inline-block;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--tint);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.tally.full{background:var(--lime);color:var(--navy)}
+
+/* The plan: start date, key dates, ways to take it away */
+.planbar{margin-top:18px;padding:18px;background:var(--tint);border-radius:var(--r-md)}
+.datebox{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:16px 32px;align-items:start}
+.field label{display:block;font-weight:700;color:var(--ink);margin-bottom:6px}
+.field input{font:inherit;min-height:46px;width:100%;max-width:240px;padding:8px 10px;border:2px solid var(--blue);border-radius:var(--r-sm);background:#FFFFFF;color:var(--ink)}
+.hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.keydates{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.keydates li{display:grid;grid-template-columns:158px minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:54px;padding:7px 8px 7px 14px;background:#FFFFFF;border-radius:var(--r-sm)}
+.kd-name{font-weight:700;color:var(--ink)}
+.kd-name::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:9px}
+.kd-date{font-size:.95rem;color:var(--muted)}
+.kd-date.set{font-size:1rem;font-weight:700;color:var(--ink)}
+.btn{appearance:none;cursor:pointer;font-weight:700;min-height:44px;padding:9px 16px;border-radius:var(--r-sm);border:2px solid var(--navy);background:var(--navy);color:#FFFFFF}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.btn.cal{min-height:40px;padding:6px 14px;font-size:.92rem;background:var(--blue);border-color:var(--blue)}
+.btn.cal:hover{background:var(--navy);border-color:var(--navy)}
+.btn.quiet{background:#FFFFFF;color:var(--ink);border-color:var(--line)}
+.btn.quiet:hover{border-color:var(--blue);background:#FFFFFF}
+.planfoot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 28px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.copy-wrap{flex:1 1 230px;min-width:0;max-width:34ch}
+.progress{flex:0 1 220px;margin-left:auto;min-width:200px}
+.progress b{display:block;color:var(--ink)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;width:0;border-radius:4px;background:var(--ribbon);transition:width .25s}
+.clear{appearance:none;cursor:pointer;background:none;border:0;padding:6px 0 0;font-size:.85rem;font-weight:600;color:var(--blue);text-decoration:underline}
+.fallback{margin-top:14px}
+.fallback p{margin:0 0 6px;font-weight:600;color:var(--ink)}
+.fallback textarea{width:100%;font:inherit;font-size:.9rem;padding:10px;border:2px solid var(--line);border-radius:var(--r-sm);color:var(--ink);background:#FFFFFF}
+
+.phase{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 28px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.num{display:inline-block;font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--ink)}
+.num::after{content:"";display:block;height:6px;border-radius:3px;margin-top:6px;background:var(--c)}
+.lab{display:block;font-weight:700;color:var(--ink);margin-top:8px}
+.due{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+.due.dated{font-size:.95rem;font-weight:700;color:var(--ink)}
+.phase-head .tally{margin-top:10px}
+.actions{list-style:none;margin:0;padding:0}
+.action{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.action:first-child{padding-top:2px}
+.action:last-child{border-bottom:0}
+.a-name{display:block;cursor:pointer;font-weight:700;font-size:1.0625rem;color:var(--ink)}
+.action.done .a-name::after{content:"Done";display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--lime);color:var(--navy);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.a-plan{margin:2px 0 0}
+.action.done .a-plan{color:var(--muted)}
+.a-ref{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+details{margin-top:6px}
+summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:700;color:var(--blue);padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border-right:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg);margin-right:2px;transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;margin-top:6px;padding:16px 18px;background:var(--tint);border-radius:var(--r-md)}
+.how.one{grid-template-columns:1fr}
+.how ul{margin:0;padding-left:1.1em}
+.how li{margin:0 0 6px}
+.how li:last-child{margin-bottom:0}
+.how .copyq{margin-top:8px}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chips .label{margin:0 4px 0 0}
+.chip{font-size:.85rem;font-weight:600;color:var(--ink);background:var(--sky-tint);border-radius:999px;padding:3px 10px}
+a.chip{color:var(--blue);text-decoration:underline}
+.contact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.contact .label{margin:0}
+.contact a,.tools a{color:var(--blue);font-weight:700;overflow-wrap:anywhere}
+
+/* If it is not going to plan */
+.fix{margin:18px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 32px}
+.fix .label{padding-bottom:8px}
+.fix dt,.fix dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.fix dt{font-weight:700;color:var(--ink)}
+
+/* What to expect, tools, footer */
+.expect{margin:18px 0 0;padding-left:1.1em;columns:2;column-gap:44px;max-width:none}
+.expect li{margin:0 0 9px;break-inside:avoid}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px;margin-top:18px}
+.tools ul{list-style:none;margin:0;padding:0}
+.tools li{padding:9px 0;border-bottom:1px solid var(--line)}
+.tools b{color:var(--ink)}
+footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:80ch}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;max-width:calc(100% - 32px);background:var(--navy);color:#FFFFFF;font-weight:600;text-align:center;padding:10px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(4,23,57,.28)}
+
+@media (max-width:860px){
+  .persona{grid-template-columns:1fr}
+  .datebox{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .views,.means,.checks,.tools{grid-template-columns:1fr}
+  .say{grid-template-columns:1fr}
+  .say li{border-top:0;border-left:5px solid var(--c);padding:0 0 22px 22px}
+  .say li::before{top:0;left:-12.5px}
+  .say li:last-child{padding-bottom:0}
+  .progress{flex-basis:100%;margin-left:0}
+  .phase{grid-template-columns:1fr}
+  .phase-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+  .num{font-size:2.4rem}
+  .lab,.due{display:inline;margin-top:0}
+  .phase-head .tally{margin-top:0}
+  .how{grid-template-columns:1fr}
+  .fix{grid-template-columns:1fr}
+  .fix .label{display:none}
+  .fix dd{border-top:0;padding-top:0}
+  .expect{columns:1}
+}
+@media (max-width:560px){
+  .keydates li{grid-template-columns:1fr;padding:10px 12px}
+  .keydates .btn{justify-self:start;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .meter span,summary::before{transition:none}
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="wordmark">HOLCIM</span>
+    <span class="hub">Talent Hub</span>
+    <span class="draft">Draft for review</span>
+  </div>
+</header>
+
+<div class="wrap hero-band">
+  <div class="hero">
+    <h1>Set up for success</h1>
+    <p class="lede">A practical guide to the first 90 days in a new role. It sets out what to do, when to do it and how to do it well, so that every colleague who joins, moves, is promoted or comes together in a new team has an exceptional and seamless start.</p>
+    <div class="chooser">
+      <p class="chooser-q" id="chooser-q">Show the toolkit for</p>
+      <div class="views" role="group" aria-labelledby="chooser-q">
+        <button type="button" class="view-btn" data-view="manager" aria-pressed="true"><b>I manage someone new in role</b><span>Ten actions for managers</span></button>
+        <button type="button" class="view-btn" data-view="colleague" aria-pressed="false"><b>I am new in role</b><span>Eight actions for colleagues</span></button>
+        <button type="button" class="view-btn" data-view="team" aria-pressed="false"><b>We are a newly formed team</b><span>Nine actions for the team</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="app"><noscript><p class="intro">This toolkit needs JavaScript switched on to show its content.</p></noscript></main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "set-up-for-success-toolkit-v1";
+  /* Set this to the page's address once it is on the Talent Hub. It is then added to calendar entries and
+     copied plans, so people can get back to the toolkit. Left empty, nothing is added. */
+  var TOOLKIT_URL = "";
+
+  var PHASES = [
+    { id: "p30", num: "30", lab: "day focus", c: "var(--lime)", rel: "Days 1 to 30", offset: 30, word: "by", short: "30 days", check: "30-day check-in" },
+    { id: "p60", num: "60", lab: "day focus", c: "var(--sky)", rel: "Days 31 to 60", offset: 60, word: "by", short: "60 days", check: "60-day check-in" },
+    { id: "p90", num: "90+", lab: "and ongoing focus", c: "var(--blue)", rel: "Day 90 onwards", offset: 90, word: "from", short: "90 days and beyond", check: "90-day check-in" }
+  ];
+
+  var SAY_COLLEAGUE = [
+    "“I understand what is expected of me, feel welcomed and know who can help.”",
+    "“I am building confidence, receiving feedback and have a clear development direction.”",
+    "“I am contributing, progressing and know how I can continue to grow.”"
+  ];
+
+  /* An action's name is the plan's own name unless it has a planName, in which case the name is the plain
+     language version and planName is what the Set up for success plan calls it. */
+  var VIEWS = {
+    manager: {
+      dateLabel: "Their start date in the new role",
+      copyTitle: "the first 90 days for a colleague new in role",
+      eventName: "check-in: colleague new in role",
+      eventLead: "A Set up for success check-in with a colleague who is new in role.",
+      intro: "You shape the first 90 days more than anyone. These are your ten actions in the Set up for success plan, with how to do each one well.",
+      sayLead: "By each point, the colleague should be able to say:",
+      say: SAY_COLLEAGUE,
+      actions: {
+        p30: [
+          { id: "m1", name: "Post-1-Month 1:1 Check-in",
+            plan: "Conduct dedicated check-ins with newly transitioned or promoted colleagues to review role alignment and transition progress.",
+            tips: ["Give it 45 minutes away from the day job, separate from your routine catch-up.", "Ask before you tell, so their view of the first month comes first.", "Agree two or three things you will each do next, and write them down."],
+            qTitle: "Questions to ask",
+            qs: ["What has gone better than you expected, and what has been harder?", "Is the role what you thought it would be?", "What is still unclear about what I expect from you?", "Who or what do you still need access to?", "What is one thing I could do differently to help?"] },
+          { id: "m2", name: "Clarify Objectives",
+            plan: "Set clear 30/60/90-day deliverables and expectations under the new org structure, and update the objectives in SuccessFactors.",
+            tips: ["Write two or three deliverables for each of 30, 60 and 90 days. A short, clear list works better than a long one.", "Say what good looks like for each one, and how you will both know.", "Be clear about what is no longer their job, as well as what is new.", "Update SuccessFactors straight after the conversation, so the system matches what you agreed."],
+            tools: ["SuccessFactors"] },
+          { id: "m3", name: "Establish Cadence",
+            plan: "Set up regular team huddles and individual check-ins.",
+            tips: ["Put a regular one to one in the diary, more often in the first month than you think you need.", "Keep the slot when the week gets busy. Move it if you must, but do not cancel it.", "Use team huddles to bring them into the work, as well as to share updates."] },
+          { id: "m9", name: "Probation Check-Ins", note: "For colleagues who are new to Holcim.",
+            plan: "Hold regular, structured check-ins during probation. They create a supportive space to share feedback, celebrate early wins and make sure every new joiner feels confident and valued right from day one.",
+            tips: ["Regular check-ins mean you catch questions or performance gaps early.", "That lets you give timely coaching, so every new colleague has the best possible chance to succeed."],
+            tools: ["Probation toolkit"] }
+        ],
+        p60: [
+          { id: "m4", name: "High-Touch IDPs",
+            plan: "Partner with colleagues to co-create high-touch Individual Development Plans (IDPs) aligned with new team goals.",
+            tips: ["Ask them to complete their career reflections first, so the conversation starts with their view.", "Build the plan together in the IDP builder, then record it in SuccessFactors.", "Keep it to a few actions they will really do, with most of the learning coming from the work itself."],
+            qTitle: "Questions to ask",
+            qs: ["What do you want to be better at in six months?", "Which parts of the role stretch you most?", "What experience would help that you cannot get in your day job?"],
+            tools: ["Career reflections", "IDP builder", "Career conversation kit", "SuccessFactors"] },
+          { id: "m5", name: "Local Engagement Plans",
+            plan: "Develop and roll out team-level engagement action plans based on new org dynamics.",
+            tips: ["Start from what the team has told you in huddles, check-ins and the engagement survey.", "Choose two or three actions the team can own, and name who leads each one.", "Come back to the plan in team meetings, so people can see it moving."] },
+          { id: "m6", name: "Stay Interviews",
+            plan: "Conduct stay interviews to identify key drivers, retention risks, and support needs.",
+            tips: ["A stay interview is a conversation about what keeps someone here. Keep it separate from performance.", "Listen more than you talk, and avoid defending or promising on the spot.", "Come back within two weeks on what you can change, and be straight about what you cannot."],
+            qTitle: "Questions to ask",
+            qs: ["What do you look forward to when you start work?", "What are you learning here, and what do you want to learn?", "What would make your job better?", "What might tempt you to leave?", "What could I do more of, or less of, as your manager?"] },
+          { id: "m10", name: "Probation Outcome", note: "For colleagues who are new to Holcim.",
+            plan: "Make sure you are on track to conclude your new starter\u2019s probationary period within their specified timescale (normally 4 months).",
+            tips: ["By 60 days you should both know how probation is going. If you have concerns, raise them now, so there is time to support the colleague before the outcome.", "Have questions or need advice on guiding a colleague through their probationary period? Reach out anytime to the People Advisors."],
+            email: "people.advisors@holcim.co.uk",
+            tools: ["Probation toolkit"] }
+        ],
+        p90: [
+          { id: "m7", name: "70/20/10 Coaching",
+            plan: "Continuously align ongoing assignments with the 70/20/10 learning model (experiential projects, coaching, and training via Holcim University).",
+            tips: ["Most development comes from the work, so choose assignments that stretch them and say why you chose them.", "Add coaching or a mentor, through CoachHub or someone in the business they can learn from.", "Use Holcim University and Percipio for formal learning, tied to a task they have coming up.", "CareerHub projects give experience beyond the team."],
+            tools: ["Holcim University", "Percipio", "CoachHub", "CareerHub"] },
+          { id: "m8", name: "Keep a view of how your team is doing", planName: "Talent & Succession Reviews",
+            plan: "Keep a regular view of how each colleague is performing and growing in the new structure, so you are ready when talent and succession reviews come round.",
+            tips: ["Keep short notes on performance in SuccessFactors as you go. It is good practice, and it means your view rests on what you have seen.", "Note what each colleague does well and where they are stretching, with an example.", "When a talent or succession review comes round, you will already have what you need."],
+            tools: ["SuccessFactors"] }
+        ]
+      }
+    },
+    colleague: {
+      dateLabel: "Your start date in the new role",
+      copyTitle: "my first 90 days in my new role",
+      eventName: "check-in: my new role",
+      eventLead: "A Set up for success check-in with my manager.",
+      intro: "Your first 90 days are yours to shape. These are your eight actions in the Set up for success plan, with how to make each one count.",
+      sayLead: "By each point, you should be able to say:",
+      say: SAY_COLLEAGUE,
+      actions: {
+        p30: [
+          { id: "c1", name: "Role Clarity & Priorities",
+            plan: "Confirm understanding of new role boundaries, key performance indicators (KPIs), and immediate priorities.",
+            tips: ["Write down what you think the role is, your KPIs and your top three priorities, then check them with your manager.", "Ask what is no longer yours, as well as what is new.", "If two people give you different answers, say so early."],
+            qTitle: "Questions to ask your manager",
+            qs: ["What does a good first 90 days look like to you?", "Which three things matter most right now?", "How will we both know I am on track?", "What should I stop doing or leave alone?"] },
+          { id: "c2", name: "Relationship Building",
+            plan: "Schedule 1:1 introduction meetings with key peers, stakeholders, and collaborators.",
+            tips: ["Ask your manager for the people you most need to know, and why each one matters.", "Keep the first conversation short and ask more than you tell.", "On site, walk the job with someone who knows it well."],
+            qTitle: "Questions to ask the people you meet",
+            qs: ["What do you need from my role?", "What has worked well before, and what has not?", "Who else should I talk to?"] },
+          { id: "c3", name: "Initial 1:1 Alignment",
+            plan: "Participate actively in 30-day 1:1 check-ins to share early observations and feedback.",
+            tips: ["Bring your own notes on what is going well, what is unclear and what you need.", "Share what you have noticed with fresh eyes. It is most useful in your first weeks.", "Agree what happens next and who does what."] }
+        ],
+        p60: [
+          { id: "c4", name: "IDP Activation",
+            plan: "Map out learning goals, career aspirations, and development actions using high-touch IDP templates.",
+            tips: ["Start with career reflections on the Talent Hub: your strengths, how you show up and where you want to go.", "Use the IDP builder to turn that into a plan, then record it in SuccessFactors.", "Keep it to a few actions you will really do."],
+            tools: ["Career reflections", "IDP builder", "SuccessFactors"] },
+          { id: "c5", name: "70/20/10 Opportunities",
+            plan: "Explore experiential projects (70%), mentoring/coaching relationships (20%), and formal courses via Holcim University (10%).",
+            tips: ["Look for a project or task that stretches you. CareerHub lists opportunities beyond your team.", "Find someone to learn from, as a mentor or through CoachHub.", "Choose learning on Holcim University or Percipio that helps with something you are doing now."],
+            tools: ["CareerHub", "CoachHub", "Holcim University", "Percipio"] }
+        ],
+        p90: [
+          { id: "c6", name: "Self-Directed Learning",
+            plan: "Take ownership of skill growth through specialised offerings at Holcim University.",
+            tips: ["Choose one skill to build each quarter and block the time for it.", "Tell your manager what you are learning, so they can give you the chance to use it."],
+            tools: ["Holcim University"] },
+          { id: "c7", name: "Stay Interview Participation",
+            plan: "Provide open, constructive input during stay interviews.",
+            tips: ["Say what keeps you here and what would make the job better. This conversation is the place for it.", "Be specific. An example helps your manager act."] },
+          { id: "c8", name: "Proactive Feedback",
+            plan: "Seek continuous, multi-directional feedback on performance and collaborative impact.",
+            tips: ["Ask your manager, your peers and the people who rely on your work, throughout the year.", "Tell people what you did with their feedback."],
+            qTitle: "Questions to ask",
+            qs: ["What is one thing I should keep doing?", "What is one thing I should change?", "Where could I have more impact?"] }
+        ]
+      }
+    },
+    team: {
+      dateLabel: "The date the new team started",
+      copyTitle: "our new team’s first 90 days",
+      eventName: "team check-in",
+      eventLead: "A Set up for success check-in for our new team.",
+      intro: "A new team needs time together before it works well. These are the team’s nine actions in the Set up for success plan, written in plain language, with how to run each one. The team leader sets them up and everyone takes part.",
+      sayLead: "By each point, the team should be able to say:",
+      say: [
+        "“We know what we are here to do and how we work together.”",
+        "“We have marked our first win as one team.”",
+        "“We say how things are going, and something gets done about it.”"
+      ],
+      actions: {
+        p30: [
+          { id: "t1", name: "Agree how you will work together", planName: "Team Chartering",
+            plan: "Get the whole team together to agree what the team is here to do, who does what and how you will work together.",
+            tips: ["Set aside an hour or two with everyone, in one room where you can.", "Leave with one page that says what the team is here for, who does what, how you decide things and when you meet.", "Put the page up where everyone can see it, and look at it again after 60 days."],
+            qTitle: "Questions to ask together",
+            qs: ["What is this team here to do, and who relies on us?", "Who does what, and where do our jobs overlap?", "How will we make decisions and raise problems?", "When and how will we meet?", "What do we expect of each other?"] },
+          { id: "t2", name: "Know who you rely on, and who relies on you", planName: "Stakeholder Mapping",
+            plan: "List the people and teams you depend on and the ones who depend on you, inside and outside Holcim.",
+            tips: ["Think about customers, suppliers, contractors and the teams you hand work to or take work from.", "For each one, agree what they need from you and who in the team looks after that relationship.", "Start with the five that matter most."] },
+          { id: "t3", name: "Make it easy to speak up", planName: "Psychological Safety",
+            plan: "Give the team time to ask questions about the changes and to talk through what is still unclear.",
+            tips: ["Hold an open session early. Say what is decided, what is not and when you expect to know.", "Take every question seriously, including the ones you cannot answer yet.", "Thank people for raising problems, especially the awkward ones."] }
+        ],
+        p60: [
+          { id: "t4", name: "Get to know the teams you now work with", planName: "Cross-Functional Connections",
+            plan: "Spend time with the teams you now work alongside, by visiting each other or shadowing a shift.",
+            tips: ["Choose the two or three teams you now work with most.", "Swap a visit or shadow a shift, so each side sees how the other works.", "Agree one thing to improve where work passes between you."] },
+          { id: "t5", name: "Cut out what gets in the way", planName: "Process Streamlining",
+            plan: "Look at how the team gets work done, how you keep in touch and which meetings you hold, and stop what you do not need.",
+            tips: ["List the meetings, reports and message groups the team has inherited, and ask what each one is for.", "Stop or merge the ones nobody needs.", "Agree one place for decisions and updates, so everyone knows where to look."] },
+          { id: "t6", name: "Mark your first wins", planName: "Team Milestone Celebration",
+            plan: "Recognise the team’s early wins and the first jobs you finish together.",
+            tips: ["Say what the win was, who made it happen and what it shows about the team.", "Do it soon afterwards, and in front of the team.", "A small, specific thank you works better than a big, late one."] }
+        ],
+        p90: [
+          { id: "t7", name: "Stop and take stock every three months", planName: "Continuous Improvement",
+            plan: "Every three months, get the team together and ask what is working, what is getting in the way and what you will change.",
+            tips: ["Half an hour is enough. A toolbox talk slot or the end of a shift briefing works well.", "Write the answers up where everyone can see them.", "Leave with no more than three actions, each with a name against it.", "Start next time by checking those three were done."],
+            qTitle: "Three questions to ask",
+            qs: ["What is working well?", "What is getting in our way?", "What will we change before next time?"] },
+          { id: "t8", name: "Learn each other’s jobs", planName: "Shared Skill-Building",
+            plan: "Learn together as a team, and make sure more than one person can do each key job.",
+            tips: ["List the jobs only one person can do, and choose a second person to learn each one.", "Pair people up, so they learn by doing the job alongside someone who knows it.", "Where a job needs a ticket or sign-off, book the training first.", "Use Holcim University or Percipio when the whole team needs the same training."],
+            tools: ["Holcim University", "Percipio"] },
+          { id: "t9", name: "Check how the team is doing", planName: "Team Engagement Pulse Check",
+            plan: "Ask the team regularly how things are going, and act on what you hear.",
+            tips: ["Ask the same two or three questions each time, so you can see whether things are getting better.", "Tell the team what you heard and what you will do about it.", "If something cannot be fixed, say so and say why.", "Add what you agree to the team’s engagement plan, so there is one list."],
+            qTitle: "Questions to ask the team",
+            qs: ["How are we working together at the moment?", "What is getting in the way?", "What one change would make the biggest difference?"] }
+        ]
+      }
+    }
+  };
+
+  var PERSONAS = [
+    { id: "starter", name: "A new starter on site",
+      voice: "“Everyone here already knows the site and each other.”",
+      diff: ["Meet them on day one and walk the site with them.", "Pair them with a buddy on the same shift for the small questions.", "Check what the induction left out. How things really work here is rarely written down."],
+      feel: ["“I have met the people I need, and I know who to ask.”", "“Someone has asked what I want to learn next.”", "“I have been asked what would keep me here.”"] },
+    { id: "first-manager", name: "A first-time manager",
+      voice: "“I am managing people who were my team mates last week.”",
+      diff: ["Talk early about leading former team mates, and back their first hard call in front of the team.", "Agree what they hand over, so they are not doing two jobs.", "Show them the manager tools on the Talent Hub before they need them."],
+      feel: ["“I know what is expected of me now that I lead the team.”", "“I have a plan for becoming a good manager, not only a good operator.”", "“I ask my team and my manager how I am doing, and I hear the truth.”"] },
+    { id: "moved", name: "A colleague moved in the restructure",
+      voice: "“I am not sure whether I was chosen for this role or moved into it.”",
+      diff: ["Tell them plainly why they are in this role and what you value in them.", "Acknowledge what has changed, including the team and the work they have left.", "Do not assume they know the ropes. A new role in a familiar business is still a new role."],
+      feel: ["“My manager has told me why I am here and what matters first.”", "“I have said what would keep me here, and I was listened to.”", "“I am building the skills for where I want to go next.”"] },
+    { id: "team-leader", name: "The leader of a newly formed team",
+      voice: "“I have to deliver while the team is still working out who we are.”",
+      diff: ["Give them time to build the team before you judge the results.", "Be clear which decisions are theirs to make.", "Ask how they are, as well as how the numbers are."],
+      feel: ["“We know what we are here to do and how we work together.”", "“We have marked our first win as one team.”", "“I know how the team feels, and we act on it.”"] }
+  ];
+
+  var BEFORE = [
+    { id: "b1", text: "Send a short welcome before day one, with where to be, who will meet them and what the first week holds." },
+    { id: "b2", text: "Have access, equipment and any PPE ready, so nothing is left for them to chase." },
+    { id: "b3", text: "Book any site and safety induction the role needs." },
+    { id: "b4", text: "Tell the team who is joining, what they will do and when they start." },
+    { id: "b5", text: "Name a buddy for the small questions." },
+    { id: "b6", text: "Put the 30, 60 and 90 day conversations in both diaries." },
+    { id: "b7", text: "For an internal move, agree the handover with their previous manager, including the date their old responsibilities end." },
+    { id: "b8", text: "Plan a first piece of work they can finish in their first fortnight." }
+  ];
+
+  var FIX = [
+    ["They are busy but unsure what matters.", "Go back to Clarify Objectives and cut the list to three priorities."],
+    ["They have gone quiet in check-ins.", "Ask what has been harder than they expected, then listen without fixing."],
+    ["They are still doing their old job.", "Agree an end date for the old responsibilities with their previous manager."],
+    ["The team has not let them in yet.", "Give them a visible piece of work to lead, and back them in front of the team."],
+    ["You have missed a check-in.", "Rebook it this week and say why it matters. One missed conversation is easy to recover."]
+  ];
+
+  var EXPECT = [
+    "A dedicated check-in after your first month.",
+    "Clear deliverables for 30, 60 and 90 days, with your objectives updated in SuccessFactors.",
+    "A regular one to one, and team huddles that bring you into the work.",
+    "If you are new to Holcim, regular check-ins during your probation and a clear outcome at the end of it, normally at four months.",
+    "A development plan that you build together.",
+    "A stay interview, where you can say what would keep you here.",
+    "Stretching work, coaching and learning that fit where you want to go."
+  ];
+
+  var TOOLS = [
+    { group: "hub", name: "Career reflections", text: "Your strengths, how you show up and where you want to go.", views: ["manager", "colleague"], url: "https://app.joinblink.com/#/hub/fa73fca3-6737-43a6-aba2-404ce8af23a1" },
+    { group: "hub", name: "Career conversation kit", text: "Helps managers hold evidenced career conversations.", views: ["manager"], url: "https://app.joinblink.com/#/hub/8c6651b6-88fc-4378-8486-d599fb30c0cc" },
+    { group: "hub", name: "IDP builder", text: "Builds a development plan to record in SuccessFactors.", views: ["manager", "colleague"], url: "https://app.joinblink.com/#/hub/fa73fca3-6737-43a6-aba2-404ce8af23a1" },
+    { group: "people", name: "Probation toolkit", text: "Guidance for managers on probation check-ins and outcomes.", views: ["manager"], url: "https://drive.google.com/file/d/15i8ZSYTwq38wtAjBhiw4yxJWGY4RzFGS/view" },
+    { group: "group", name: "SuccessFactors", text: "Where objectives, development plans and notes on performance are kept.", views: ["manager", "colleague"], url: "https://performancemanager.successfactors.eu/sf/start?_s.crb=Wll24N0YaDAUn8aHFi%252flniSoSWjyd4XqsNhmliX41Xk%253d" },
+    { group: "group", name: "Holcim University", text: "Open, self-serve learning for every colleague.", views: ["manager", "colleague", "team"], url: "https://connect.holcim.com/holcim-university/" },
+    { group: "group", name: "Percipio", text: "Online learning you can take in your own time.", views: ["manager", "colleague", "team"], url: "https://holcim.percipio.com/" },
+    { group: "group", name: "CoachHub", text: "One to one digital coaching.", views: ["manager", "colleague"] },
+    { group: "group", name: "CareerHub", text: "Projects and roles across Holcim, beyond your own team.", views: ["manager", "colleague", "team"], url: "https://holcim.gloat.com/path" }
+  ];
+
+  /* ---------- dates ---------- */
+  var WD = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MO = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function ord(n) { var t = n % 100; if (t >= 11 && t <= 13) return n + "th"; return n + (["th", "st", "nd", "rd"][n % 10] || "th"); }
+  function fmt(d) { return WD[d.getDay()] + " " + ord(d.getDate()) + " " + MO[d.getMonth()] + " " + d.getFullYear(); }
+  function fmtShort(d) { return WD[d.getDay()].slice(0, 3) + " " + ord(d.getDate()) + " " + MO[d.getMonth()].slice(0, 3); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  /* Takes the date picker's yyyy-mm-dd or a typed dd/mm/yyyy and returns yyyy-mm-dd, or "" until the date is complete. */
+  function normaliseDate(raw) {
+    var s = String(raw || "").replace(/^\s+|\s+$/g, ""), m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s), y, mo, d;
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else { m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s); if (!m) return ""; d = +m[1]; mo = +m[2]; y = +m[3]; }
+    if (y < 2000 || y > 2100) return "";
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return "";
+    return y + "-" + pad(mo) + "-" + pad(d);
+  }
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+    return new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1);
+  }
+  /* Bank holidays in England and Wales, worked out from the rules so the list never goes out of date.
+     One-off extra holidays are not known in advance and are not included. */
+  var bhCache = {};
+  function bankHolidays(y) {
+    if (bhCache[y]) return bhCache[y];
+    var out = {}, e = easter(y), d, wd;
+    function add(dt) { out[ymd(dt)] = true; }
+    d = new Date(y, 0, 1); wd = d.getDay(); add(new Date(y, 0, wd === 6 ? 3 : wd === 0 ? 2 : 1));
+    add(new Date(y, e.getMonth(), e.getDate() - 2)); add(new Date(y, e.getMonth(), e.getDate() + 1));
+    d = new Date(y, 4, 1); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); add(d);
+    d = new Date(y, 4, 31); while (d.getDay() !== 1) d.setDate(d.getDate() - 1); add(d);
+    d = new Date(y, 7, 31); while (d.getDay() !== 1) d.setDate(d.getDate() - 1); add(d);
+    wd = new Date(y, 11, 25).getDay();
+    if (wd === 5) { add(new Date(y, 11, 25)); add(new Date(y, 11, 28)); }
+    else if (wd === 6) { add(new Date(y, 11, 27)); add(new Date(y, 11, 28)); }
+    else if (wd === 0) { add(new Date(y, 11, 26)); add(new Date(y, 11, 27)); }
+    else { add(new Date(y, 11, 25)); add(new Date(y, 11, 26)); }
+    bhCache[y] = out;
+    return out;
+  }
+  function isWorkingDay(d) { var wd = d.getDay(); return wd !== 0 && wd !== 6 && !bankHolidays(d.getFullYear())[ymd(d)]; }
+  function startDate() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(normaliseDate(state.start));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  /* The day a stage falls: the start date plus 30, 60 or 90 days, moved on to the next working day if needed. */
+  function stageDate(p) {
+    var s = startDate();
+    if (!s) return null;
+    var d = new Date(s.getFullYear(), s.getMonth(), s.getDate() + p.offset), guard = 0;
+    while (!isWorkingDay(d) && guard++ < 10) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  function dueText(p) { var d = stageDate(p); return d ? p.word + " " + fmt(d) : p.rel; }
+
+  /* ---------- state ---------- */
+  var state = { view: "manager", persona: "starter", start: "", ticks: {} };
+  var canStore = false;
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (VIEWS[saved.view]) state.view = saved.view;
+      if (typeof saved.persona === "string") state.persona = saved.persona;
+      if (typeof saved.start === "string") state.start = normaliseDate(saved.start);
+      if (saved.ticks && typeof saved.ticks === "object") state.ticks = saved.ticks;
+    }
+    localStorage.setItem(KEY + "-check", "1"); localStorage.removeItem(KEY + "-check");
+    canStore = true;
+  } catch (e) { /* storage unavailable: the page works without it */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  function fromHash() { var h = (location.hash || "").replace(/^#/, ""); return VIEWS[h] ? h : null; }
+  var hv = fromHash(); if (hv) state.view = hv;
+
+  /* ---------- helpers ---------- */
+  var app = document.getElementById("app");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function list(items) { return "<ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
+  function allActions(view) { var out = []; PHASES.forEach(function (p) { out = out.concat(VIEWS[view].actions[p.id]); }); return out; }
+  function findAction(id) { var hit = null; allActions(state.view).forEach(function (a) { if (a.id === id) hit = a; }); return hit; }
+  function countDone(items) { return items.filter(function (x) { return state.ticks[x.id]; }).length; }
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  /* ---------- calendar and copy formats ---------- */
+  /* Opens Google Calendar with an all-day entry on the stage's date and the stage's actions and questions in the
+     description. The person sets a time, adds guests and saves it there. */
+  function calendarLink(p) {
+    var d = stageDate(p);
+    if (!d) return "";
+    var v = VIEWS[state.view], acts = v.actions[p.id];
+    var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    function body(full) {
+      var out = [v.eventLead, "", p.id === "p90" ? "From this point:" : "By this point:"];
+      acts.forEach(function (a) { out.push("- " + a.name + (full ? ": " + a.plan : "")); });
+      acts.forEach(function (a) {
+        if (a.qs && a.qs.length) {
+          out.push("", (a.qTitle || "Questions to ask") + " (" + a.name + "):");
+          a.qs.forEach(function (q) { out.push("- " + q); });
+        }
+      });
+      if (TOOLKIT_URL) out.push("", "Set up for success toolkit: " + TOOLKIT_URL);
+      return out.join("\n");
+    }
+    var details = body(true);
+    if (details.length > 1500) details = body(false);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(p.offset + "-day " + v.eventName) +
+      "&dates=" + ymd(d) + "/" + ymd(next) +
+      "&details=" + encodeURIComponent(details);
+  }
+  /* A tidy summary for an email or chat: a heading for each stage, then its actions by name. */
+  function summary() {
+    var v = VIEWS[state.view], s = startDate(), title = "Set up for success: " + v.copyTitle;
+    var text = [title], html = ["<p><b>" + esc(title) + "</b>" + (s ? "<br>Start date: " + esc(fmt(s)) : "") + "</p>"];
+    if (s) text.push("Start date: " + fmt(s));
+    function group(head, items) {
+      text.push("", head);
+      items.forEach(function (t) { text.push("• " + t); });
+      html.push("<p><b>" + esc(head) + "</b></p><ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+    }
+    function mark(done, t) { return done ? t + " (done)" : t; }
+    if (state.view === "manager") group("Before day one", BEFORE.map(function (b) { return mark(state.ticks[b.id], b.text); }));
+    PHASES.forEach(function (p) {
+      var d = stageDate(p);
+      group(p.short.charAt(0).toUpperCase() + p.short.slice(1) + (d ? ", " + p.word + " " + fmt(d) : ""),
+        v.actions[p.id].map(function (a) { return mark(state.ticks[a.id], a.name); }));
+    });
+    if (TOOLKIT_URL) { text.push("", "How to do each one well: " + TOOLKIT_URL); html.push('<p>How to do each one well: <a href="' + esc(TOOLKIT_URL) + '">Set up for success toolkit</a></p>'); }
+    return { text: text.join("\n"), html: html.join("") };
+  }
+  /* What is still to do, one line each with its date and nothing else, so a notes app can turn every line into a tick box. */
+  function checklistText() {
+    var v = VIEWS[state.view], out = [];
+    if (state.view === "manager") BEFORE.forEach(function (b) { if (!state.ticks[b.id]) out.push("Before day one: " + b.text); });
+    PHASES.forEach(function (p) {
+      var d = stageDate(p), when = d ? (p.word === "by" ? "By " : "From ") + fmtShort(d) : p.short.charAt(0).toUpperCase() + p.short.slice(1);
+      v.actions[p.id].forEach(function (a) { if (!state.ticks[a.id]) out.push(when + ": " + a.name); });
+    });
+    return out.join("\n");
+  }
+
+  /* ---------- blocks ---------- */
+  function sayBlock(v) {
+    var cols = ["var(--lime)", "var(--sky)", "var(--blue)"], when = ["30 days", "60 days", "90 days and beyond"];
+    return '<section><h2>What good looks like</h2><p class="intro">' + esc(v.intro) + " " + esc(v.sayLead) + '</p><ol class="say">' +
+      v.say.map(function (t, i) { return '<li style="--c:' + cols[i] + '"><span class="when">' + when[i] + "</span><p>" + esc(t) + "</p></li>"; }).join("") +
+      '</ol><div class="means"><p><strong>Seamless</strong> means nothing is left for the colleague to chase. Access, kit, introductions and a plan are ready, and every handover has a name against it.</p>' +
+      "<p><strong>Exceptional</strong> means they feel expected. They know what good looks like, they are asked how it is going, and what they say changes something.</p></div></section>";
+  }
+  function personaPanel() {
+    var p = PERSONAS.filter(function (x) { return x.id === state.persona; })[0] || PERSONAS[0];
+    var when = ["30 days", "60 days", "90 days+"];
+    return '<div><p class="label">On day one they may be thinking</p><p class="voice">' + esc(p.voice) + "</p></div>" +
+      '<div><p class="label">What makes the difference</p>' + list(p.diff) + "</div>" +
+      '<div><p class="label">How it should feel</p><ul class="feel">' + p.feel.map(function (t, i) { return "<li><b>" + when[i] + "</b><span>" + esc(t) + "</span></li>"; }).join("") + "</ul></div>";
+  }
+  function personaBlock() {
+    return '<section><h2>Who is new in role?</h2><p class="intro">The same plan lands differently depending on who is starting. Choose the closest fit to see what matters most for them.</p>' +
+      '<div class="who" role="group" aria-label="Who is new in role">' +
+      PERSONAS.map(function (p) { return '<button type="button" class="pill" data-persona="' + p.id + '" aria-pressed="' + (p.id === state.persona) + '">' + esc(p.name) + "</button>"; }).join("") +
+      '</div><div class="persona" id="persona">' + personaPanel() + "</div></section>";
+  }
+  function beforeBlock() {
+    return '<section><h2>Before day one</h2><p class="intro">A seamless start is won before they arrive. These eight things take little time and are the ones people remember. Tick each one as it is ready.</p>' +
+      '<p class="tally-row"><span class="tally" id="before-count"></span></p><ul class="checks">' +
+      BEFORE.map(function (b) {
+        var on = !!state.ticks[b.id];
+        return "<li" + (on ? ' class="done"' : "") + '><input type="checkbox" id="tick-' + b.id + '" data-tick="' + b.id + '"' + (on ? " checked" : "") + '><label for="tick-' + b.id + '">' + esc(b.text) + "</label></li>";
+      }).join("") + "</ul></section>";
+  }
+  function actionItem(a, open) {
+    var hasQ = a.qs && a.qs.length, hasT = a.tools && a.tools.length, on = !!state.ticks[a.id];
+    var how = '<div><p class="label">How to do it well</p>' + list(a.tips) + "</div>";
+    if (hasQ) how += '<div><p class="label">' + esc(a.qTitle || "Questions to ask") + "</p>" + list(a.qs) + '<button type="button" class="btn quiet copyq" data-copyq="' + a.id + '">Copy these questions</button></div>';
+    if (a.email) how += '<div class="contact"><span class="label">Email</span><a href="mailto:' + esc(a.email) + '">' + esc(a.email) + "</a></div>";
+    if (hasT) how += '<div class="chips"><span class="label">Tools</span>' + a.tools.map(function (t) {
+      var hit = TOOLS.filter(function (x) { return x.name === t && x.url; })[0];
+      return hit ? '<a class="chip" href="' + esc(hit.url) + '" target="_blank" rel="noopener">' + esc(t) + "</a>" : '<span class="chip">' + esc(t) + "</span>";
+    }).join("") + "</div>";
+    return '<li class="action' + (on ? " done" : "") + '"><input type="checkbox" id="tick-' + a.id + '" data-tick="' + a.id + '" data-plan="1"' + (on ? " checked" : "") + ">" +
+      '<div><label class="a-name" for="tick-' + a.id + '">' + esc(a.name) + '</label><p class="a-plan">' + esc(a.plan) + "</p>" +
+      (a.planName ? '<p class="a-ref">In the plan: ' + esc(a.planName) + "</p>" : "") +
+      (a.note ? '<p class="a-ref">' + esc(a.note) + "</p>" : "") +
+      "<details" + (open ? " open" : "") + "><summary>How to do it well</summary><div class=\"how" + (hasQ ? "" : " one") + '">' + how + "</div></details></div></li>";
+  }
+  function keyDatesHTML() {
+    return PHASES.map(function (p) {
+      var d = stageDate(p);
+      return '<li style="--c:' + p.c + '"><span class="kd-name">' + p.check + "</span>" +
+        (d ? '<span class="kd-date set">' + esc(fmt(d)) + '</span><a class="btn cal" href="' + esc(calendarLink(p)) + '" target="_blank" rel="noopener" aria-label="Add the ' + p.check + ' to Google Calendar">Add to Google Calendar</a>'
+           : '<span class="kd-date">Add the start date to see the day</span>') + "</li>";
+    }).join("");
+  }
+  function startHint() {
+    var s = startDate();
+    return s ? "Day one is " + fmt(s) + ". A date that falls on a weekend or bank holiday moves to the next working day."
+             : "Add the date and the page works out the 30, 60 and 90 day dates for you.";
+  }
+  function planBlock(v) {
+    var html = '<section><h2>The first 90 days</h2><p class="intro">Add the start date and the page works out when each stage falls. Tick each action as it is done, and open one to see how to do it well.' +
+      (canStore ? " Your date and ticks are saved on this device only." : "") + "</p>" +
+      '<div class="planbar"><div class="datebox"><div class="field"><label for="start">' + esc(v.dateLabel) + "</label>" +
+      '<input type="date" id="start" min="2000-01-01" max="2100-12-31" placeholder="dd/mm/yyyy" value="' + esc(state.start) + '"><p class="hint" id="start-hint">' + esc(startHint()) + "</p></div>" +
+      '<ul class="keydates" id="keydates" aria-live="polite">' + keyDatesHTML() + "</ul></div>" +
+      '<div class="planfoot">' +
+      '<div class="copy-wrap"><button type="button" class="btn" id="copy-summary">Copy for an email or chat</button><p class="hint">A short summary: each stage, its date and its actions.</p></div>' +
+      '<div class="copy-wrap"><button type="button" class="btn" id="copy-checklist">Copy as a checklist</button><p class="hint">What is still to do, one line each. In Google Keep, paste it into a note and switch on tick boxes.</p></div>' +
+      '<div class="progress"><b id="progress-text" aria-live="polite"></b><div class="meter"><span id="meter"></span></div>' +
+      '<span id="clear-ask"><button type="button" class="clear" id="clear">Clear my ticks</button></span>' +
+      '<span id="clear-confirm" hidden><span class="hint">Clear every tick in this view? </span><button type="button" class="clear" id="clear-yes">Yes, clear them</button> <button type="button" class="clear" id="clear-no">Keep them</button></span></div></div>' +
+      '<div class="fallback" id="fallback" hidden><p>Copying is blocked here. Select the text below and copy it.</p><textarea id="fallback-text" rows="8" readonly aria-label="Text to copy"></textarea></div></div>';
+    PHASES.forEach(function (p, pi) {
+      html += '<div class="phase" style="--c:' + p.c + '"><div class="phase-head"><span class="num">' + p.num + '</span><span class="lab">' + p.lab + "</span>" +
+        '<span class="due' + (stageDate(p) ? " dated" : "") + '" data-due="' + p.id + '">' + esc(dueText(p)) + '</span><span class="tally" data-tally="' + p.id + '"></span></div><ul class="actions">' +
+        v.actions[p.id].map(function (a, ai) { return actionItem(a, pi === 0 && ai === 0); }).join("") + "</ul></div>";
+    });
+    return html + "</section>";
+  }
+  function fixBlock() {
+    return '<section><h2>If it is not going to plan</h2><dl class="fix"><p class="label">When you notice</p><p class="label">Try this</p>' +
+      FIX.map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("") + "</dl></section>";
+  }
+  function expectBlock() {
+    return '<section><h2>What to expect from your manager</h2><p class="intro">Your manager has their own actions in the same plan. If any of these has not happened, ask for it. The plan belongs to you as much as to them.</p><ul class="expect">' +
+      EXPECT.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></section>";
+  }
+  function toolsBlock() {
+    function group(g) {
+      var items = TOOLS.filter(function (t) { return t.group === g && t.views.indexOf(state.view) > -1; });
+      if (!items.length) return "";
+      return '<div><p class="label">' + (g === "hub" ? "On the Talent Hub, on Blink" : g === "people" ? "From the People team" : "Across Holcim") + "</p><ul>" +
+        items.map(function (t) { return "<li><b>" + (t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.name) + "</a>" : esc(t.name)) + "</b><br>" + esc(t.text) + "</li>"; }).join("") + "</ul></div>";
+    }
+    return '<section><h2>Tools that help</h2><div class="tools">' + group("hub") + group("people") + group("group") + "</div></section>";
+  }
+  function footerBlock() {
+    return "<footer><p>If you get stuck, talk to your People Partner.</p></footer>";
+  }
+
+  /* ---------- render and updates ---------- */
+  function updateProgress() {
+    var v = VIEWS[state.view], acts = allActions(state.view), done = countDone(acts);
+    var t = document.getElementById("progress-text"), m = document.getElementById("meter"), bc = document.getElementById("before-count");
+    if (t) t.textContent = done + " of " + acts.length + " actions done";
+    if (m) m.style.width = Math.round(done / acts.length * 100) + "%";
+    PHASES.forEach(function (p) {
+      var el = app.querySelector('[data-tally="' + p.id + '"]'), items = v.actions[p.id], n = countDone(items);
+      if (el) { el.textContent = n + " of " + items.length + " done"; el.classList.toggle("full", n === items.length); }
+    });
+    if (bc) {
+      var bn = countDone(BEFORE);
+      bc.textContent = bn === BEFORE.length ? "All " + BEFORE.length + " ready" : bn + " of " + BEFORE.length + " ready";
+      bc.classList.toggle("full", bn === BEFORE.length);
+    }
+  }
+  function updateDates() {
+    var k = document.getElementById("keydates"), h = document.getElementById("start-hint");
+    if (k) k.innerHTML = keyDatesHTML();
+    if (h) h.textContent = startHint();
+    PHASES.forEach(function (p) {
+      var el = app.querySelector('[data-due="' + p.id + '"]');
+      if (el) { el.textContent = dueText(p); el.classList.toggle("dated", !!stageDate(p)); }
+    });
+  }
+  function renderAll() {
+    var v = VIEWS[state.view], html = sayBlock(v);
+    if (state.view === "manager") html += personaBlock() + beforeBlock();
+    html += planBlock(v);
+    if (state.view === "manager") html += fixBlock();
+    if (state.view === "colleague") html += expectBlock();
+    html += toolsBlock() + footerBlock();
+    app.innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
+    updateProgress();
+  }
+
+  /* ---------- copy ---------- */
+  function showFallback(text) {
+    var box = document.getElementById("fallback"), ta = document.getElementById("fallback-text");
+    if (!box || !ta) return;
+    ta.value = text; box.hidden = false;
+    try { ta.focus(); ta.select(); } catch (e) { /* ignore */ }
+  }
+  function copy(text, okMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { showFallback(text); });
+      } else { showFallback(text); }
+    } catch (e) { showFallback(text); }
+  }
+  /* Puts a formatted version on the clipboard as well as plain text, so an email keeps its headings and bullets. */
+  function copyRich(html, text, okMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== "undefined") {
+        var item = new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([text], { type: "text/plain" }) });
+        navigator.clipboard.write([item]).then(function () { toast(okMsg); }, function () { copy(text, okMsg); });
+      } else { copy(text, okMsg); }
+    } catch (e) { copy(text, okMsg); }
+  }
+
+  /* ---------- events ---------- */
+  function onStart(el) {
+    var v = normaliseDate(el.value);
+    if (v === state.start) return;
+    var had = !!state.start;
+    state.start = v; save(); updateDates();
+    if (v && !had) toast("Dates added to all three stages");
+  }
+  app.addEventListener("input", function (e) { if (e.target && e.target.id === "start") onStart(e.target); });
+  app.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type="checkbox"][data-tick]')) {
+      if (t.checked) state.ticks[t.dataset.tick] = true; else delete state.ticks[t.dataset.tick];
+      save();
+      var row = t.closest("li"); if (row) row.classList.toggle("done", t.checked);
+      updateProgress();
+      if (t.checked) {
+        var acts = allActions(state.view);
+        if (t.dataset.plan && countDone(acts) === acts.length) toast("All " + acts.length + " actions done");
+        else if (!t.dataset.plan && countDone(BEFORE) === BEFORE.length) toast("Everything is ready for day one");
+      }
+    } else if (t.id === "start") {
+      onStart(t);
+    }
+  });
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    if (b.dataset.persona) {
+      state.persona = b.dataset.persona; save();
+      Array.prototype.forEach.call(app.querySelectorAll(".pill"), function (p) { p.setAttribute("aria-pressed", String(p.dataset.persona === state.persona)); });
+      document.getElementById("persona").innerHTML = personaPanel();
+    } else if (b.id === "copy-summary") {
+      var sum = summary();
+      copyRich(sum.html, sum.text, "Summary copied");
+    } else if (b.id === "copy-checklist") {
+      var todo = checklistText();
+      if (todo) copy(todo, "Checklist copied"); else toast("Everything is ticked, so there is nothing left to copy");
+    } else if (b.dataset.copyq) {
+      var a = findAction(b.dataset.copyq);
+      if (a) copy(a.name + "\n" + a.qs.map(function (q) { return "- " + q; }).join("\n"), "Questions copied");
+    } else if (b.id === "clear") {
+      document.getElementById("clear-ask").hidden = true; document.getElementById("clear-confirm").hidden = false;
+    } else if (b.id === "clear-no") {
+      document.getElementById("clear-ask").hidden = false; document.getElementById("clear-confirm").hidden = true;
+    } else if (b.id === "clear-yes") {
+      allActions(state.view).forEach(function (a) { delete state.ticks[a.id]; });
+      if (state.view === "manager") BEFORE.forEach(function (x) { delete state.ticks[x.id]; });
+      save(); renderAll(); toast("Ticks cleared");
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (b) {
+    b.addEventListener("click", function () {
+      if (state.view === b.dataset.view) return;
+      state.view = b.dataset.view; save(); renderAll();
+      try { location.hash = state.view; } catch (e) { /* ignore */ }
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = fromHash();
+    if (h && h !== state.view) { state.view = h; save(); renderAll(); }
+  });
+
+  renderAll();
+})();
+</script>
+
+</body></html>
